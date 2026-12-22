@@ -38,6 +38,7 @@ This repository also includes a basic Next.js website hosted at https://agents.m
 that explains the project’s goals in a simple way, and featuring some examples.
 
 ### Running the app locally
+
 1. Install dependencies:
    ```bash
    pnpm install
@@ -47,3 +48,29 @@ that explains the project’s goals in a simple way, and featuring some examples
    pnpm run dev
    ```
 3. Open your browser and go to http://localhost:3000
+
+#### Alternative startup with webpack
+
+Run the following commands from the repository root in Git Bash or another Bash shell.
+
+If the project-local pnpm is already installed in `.local-pnpm`, add it to your PATH in each new terminal session.
+
+```bash
+export PATH="$PWD/.local-pnpm/node_modules/.bin:$PATH"
+```
+
+Install dependencies on first setup or after dependency changes. The project specifies pnpm 9.15.1 in `package.json`.
+
+```bash
+pnpm install
+```
+
+Start the development server with webpack, which avoids Windows Turbopack symlink issues.
+
+```bash
+pnpm exec next dev --webpack
+```
+
+Open http://localhost:3000 in your browser. The server reloads when you edit files. Press Ctrl+C to stop it.
+
+To check the code locally, run `pnpm lint` and `pnpm typecheck`.
